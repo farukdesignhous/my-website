@@ -44,3 +44,8 @@ create policy "site-images public read" on storage.objects for select using (buc
 create policy "site-images admin write" on storage.objects for insert to authenticated with check (bucket_id = 'site-images');
 create policy "site-images admin update" on storage.objects for update to authenticated using (bucket_id = 'site-images');
 create policy "site-images admin delete" on storage.objects for delete to authenticated using (bucket_id = 'site-images');
+
+-- Table permissions (needed on newer Supabase projects; RLS above still decides who can do what)
+grant usage on schema public to anon, authenticated;
+grant select on public.works, public.posts to anon;
+grant select, insert, update, delete on public.works, public.posts to authenticated;
