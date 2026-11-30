@@ -1062,7 +1062,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         if (editW) return c0.from('works').update(row).eq('id', editW.id);
         row.sort = W.length; return c0.from('works').insert(row);
       }).then(function (r) { if (r.error) throw r.error; $('wForm').hidden = true; say('সংরক্ষিত হয়েছে।', 'Saved.'); loadAdmin(); })
-      .catch(function () { say('সংরক্ষণ করা যায়নি।', 'Could not save.', true); })
+      .catch(function (e) { say('সংরক্ষণ করা যায়নি।' + (e && e.message ? ' [' + e.message + ']' : ''), 'Could not save.' + (e && e.message ? ' [' + e.message + ']' : ''), true); })
       .then(function () { $('wSave').disabled = false; });
   });
 
@@ -1088,7 +1088,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var row = { title: title, title_en: $('p-title-en').value.trim() || null, body: body, published: $('p-pub').checked };
     sbReady().then(function (c) { if (editP) return c.from('posts').update(row).eq('id', editP.id); row.sort = P.length; return c.from('posts').insert(row); })
       .then(function (r) { if (r.error) throw r.error; $('pForm').hidden = true; say('সংরক্ষিত হয়েছে।', 'Saved.'); loadAdmin(); })
-      .catch(function () { say('সংরক্ষণ করা যায়নি।', 'Could not save.', true); })
+      .catch(function (e) { say('সংরক্ষণ করা যায়নি।' + (e && e.message ? ' [' + e.message + ']' : ''), 'Could not save.' + (e && e.message ? ' [' + e.message + ']' : ''), true); })
       .then(function () { $('pSave').disabled = false; });
   });
 
@@ -1131,7 +1131,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           return c0.from('posts').insert(rows);
         });
       }).then(function (r) { if (r.error) throw r.error; say('ইমপোর্ট শেষ। এখন কাজ ও লেখা ট্যাবে দেখুন।', 'Import done. See the Work and Writing tabs.'); loadAdmin(); })
-      .catch(function (e) { if (e && e.message === 'cancel') say('বাতিল করা হয়েছে।', 'Cancelled.'); else say('ইমপোর্ট করা যায়নি।', 'Import failed.', true); })
+      .catch(function (e) { if (e && e.message === 'cancel') say('বাতিল করা হয়েছে।', 'Cancelled.'); else { var m = e && (e.message || e.error_description || e.details) ? ' [' + (e.message || e.error_description || e.details) + ']' : ''; say('ইমপোর্ট করা যায়নি।' + m, 'Import failed.' + m, true); } })
       .then(function () { $('impGo').disabled = false; });
   });
 
